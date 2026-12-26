@@ -1,0 +1,14 @@
+{
+  "langs": {
+    "es": {
+      "words": 500000,
+      "bytes": 80987193
+    },
+    "en": {
+      "words": 350960,
+      "bytes": 56523813
+    }
+  },
+  "version": 1,
+  "model": "fastText cc.300 (Common Crawl + Wikipedia)"
+}

@@ -1,18 +1,18 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { useColorScheme } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
+export default function RootLayout() {
   const colorScheme = useColorScheme();
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+      <Stack>
+        <Stack.Screen name="index" options={{ title: 'GameMaster' }} />
+        <Stack.Screen name="packs" options={{ title: 'Language packs' }} />
+        <Stack.Screen name="word/index" options={{ title: 'Proximity' }} />
+        <Stack.Screen name="word/play" options={{ title: 'Proximity', gestureEnabled: false }} />
+        <Stack.Screen name="word/host" options={{ title: 'Your room', gestureEnabled: false }} />
+        <Stack.Screen name="word/join" options={{ title: 'Join a room', gestureEnabled: false }} />
+      </Stack>
     </ThemeProvider>
   );
 }

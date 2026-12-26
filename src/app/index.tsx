@@ -1,98 +1,76 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet } from 'react-native';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Field } from '@/components/ui';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { MAX_NAME_LENGTH, usePlayerName } from '@/lib/profile';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
+// ponytail: one game for now; turn into a data list when the second game lands.
 export default function HomeScreen() {
+  const [name, setName] = usePlayerName();
+
   return (
     <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ThemedText type="smallBold" themeColor="textSecondary">
+          YOUR NAME
         </ThemedText>
+        <Field
+          value={name}
+          onChangeText={setName}
+          placeholder="Enter your name"
+          maxLength={MAX_NAME_LENGTH}
+          autoCapitalize="words"
+        />
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <ThemedText type="smallBold" themeColor="textSecondary" style={styles.section}>
+          GAMES
+        </ThemedText>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/word')}>
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <ThemedText type="subtitle">Proximity</ThemedText>
+            <ThemedText themeColor="textSecondary">
+              Give one-word hints until an AI rates one close enough to your secret word, then the others
+              get one guess.
+            </ThemedText>
+            <ThemedText type="small" themeColor="accent">
+              Words · 2–10 players · one phone or Wi-Fi
+            </ThemedText>
+          </ThemedView>
+        </Pressable>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
+        <ThemedText type="smallBold" themeColor="textSecondary" style={styles.section}>
+          SETTINGS
+        </ThemedText>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/packs')}>
+          <ThemedView type="backgroundElement" style={styles.card}>
+            <ThemedText type="smallBold">Language packs</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              Downloaded word data, model and word counts
+            </ThemedText>
+          </ThemedView>
+        </Pressable>
+
+        <ThemedText type="small" themeColor="textSecondary" style={styles.credits}>
+          Word similarity uses fastText vectors by Facebook AI Research (CC BY-SA 3.0).
+        </ThemedText>
+      </ScrollView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+  container: { flex: 1 },
+  content: {
+    padding: Spacing.four,
+    gap: Spacing.two,
+    width: '100%',
     maxWidth: MaxContentWidth,
+    alignSelf: 'center',
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  section: { marginTop: Spacing.four },
+  card: { padding: Spacing.four, borderRadius: Spacing.four, gap: Spacing.two },
+  credits: { marginTop: Spacing.five, textAlign: 'center' },
 });

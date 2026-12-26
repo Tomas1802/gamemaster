@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "gamemaster",
+    "name": "GameMaster",
     "slug": "gamemaster",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,9 +8,15 @@
     "scheme": "gamemaster",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.opengames.gamemaster",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "GameMaster connects to friends' phones on your Wi-Fi to play together."
+      }
     },
     "android": {
+      "package": "com.opengames.gamemaster",
+      "permissions": ["INTERNET", "ACCESS_NETWORK_STATE", "ACCESS_WIFI_STATE"],
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -32,7 +38,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
-      ]
+      ],
+      "expo-sqlite",
+      "expo-asset"
     ],
     "experiments": {
       "typedRoutes": true,

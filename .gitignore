@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# language packs built by scripts/build-vectors.mjs (uploaded as release assets, not bundled)
+packs/
